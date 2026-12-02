@@ -1,0 +1,6 @@
+{
+  "name": "Mindora - AI Mental Health",
+  "description": "Forest-quiet AI mental health hero with personalized wellness insights, biometrics, and frosted-glass health cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindora — Smarter Mental Health, Powered by AI</title>
+    <meta
+      name="description"
+      content="Forest-quiet AI mental health hero with personalized wellness insights, biometrics, and frosted-glass health cards."
+    />
+    <meta property="og:title" content="Mindora — Smarter Mental Health, Powered by AI" />
+    <meta
+      property="og:description"
+      content="Forest-quiet AI mental health hero with personalized wellness insights, biometrics, and frosted-glass health cards."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Brygada 1918, Poppins, Urbanist -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Mark page as pending entrance animation before first paint (unless reduced motion is enabled)
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim-pending');
+      }
+    </script>
+
+    <style>
+      /* --- Root Scale & Design Tokens --- */
+      :root {
+        --ink: #28311F;
+        --button: #2C3A22;
+        --page: #EEF0E4;
+        --bar-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #A9D18E 100%);
+        --u: max(min(calc(100vw / 1440), calc(100svh / 1032)), calc(100vw / 1440 * 0.72));
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        min-height: 100svh;
+        background-color: var(--page);
+        color: var(--ink);
+        font-family: 'Poppins', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      /* Pre-animation hidden state (cleared cleanly when animations run/finish so :hover never gets locked) */
+      html.anim-pending #siteNav,
+      html.anim-pending .headline-line-1,
+      html.anim-pending .headline-line-2,
+      html.anim-pending #heroSub,
+      html.anim-pending #ctaBtn,
+      html.anim-pending .health-card {
+        opacity: 0;
+      }
+
+      html.anim-pending .sleep-bar-fill {
+        transform: scaleY(0);
+      }
+
+      html.anim-pending .hrv-area-path {
+        opacity: 0;
+      }
+
+      /* Container Query Support for Desktop Scale */
+      .hero-container {
+        container-type: inline-size;
+        width: 100%;
+        height: 100svh;
+        position: relative;
+        overflow: hidden;
+        background-color: var(--page);
+        background-image: url('https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/91ff1b55-9dec-43eb-8da7-329815e2f52a.webp');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+      }
+
+      @supports (width: 100cqw) {
+        .hero-container {
+          --u: max(min(calc(100cqw / 1440), calc(100svh / 1032)), calc(100cqw / 1440 * 0.72));
+        }
+      }
+
+      /* Single-screen 1440 Flex Shell */
+      .hero-layout {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(24 * var(--u)) calc(48 * var(--u)) calc(34 * var(--u));
+        position: relative;
+        z-index: 2;
+      }
+
+      /* --- Navigation --- */
+      .hero-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: calc(1344 * var(--u));
+        margin: 0 auto;
+        height: calc(56 * var(--u));
+        gap: calc(16 * var(--u));
+      }
+
+      .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(10 * var(--u));
+        text-decoration: none;
+        color: var(--ink);
+        flex-shrink: 0;
+        border-radius: calc(8 * var(--u));
+      }
+
+      .nav-brand:focus-visible,
+      .nav-link:focus-visible,
+      .btn-pill:focus-visible,
+      .health-card:focus-visible,
+      .mobile-menu-btn:focus-visible,
+      .modal-close:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .sun-mark {
+        width: calc(26 * var(--u));
+        height: calc(26 * var(--u));
+        flex-shrink: 0;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-brand:hover .sun-mark {
+        transform: rotate(22.5deg);
+      }
+
+      .brand-title {
+        font-family: 'Brygada 1918', serif;
+        font-size: calc(22 * var(--u));
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: calc(10 * var(--u));
+        font-size: calc(14.5 * var(--u));
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--ink);
+        padding: calc(4 * var(--u)) calc(6 * var(--u));
+        position: relative;
+        transition: opacity 0.2s ease;
+        white-space: nowrap;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        font: inherit;
+      }
+
+      .nav-link:hover,
+      .nav-link.is-active {
+        opacity: 0.78;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 1.5px;
+        background: var(--ink);
+        transition: width 0.25s ease, left 0.25s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.is-active::after {
+        width: 80%;
+        left: 10%;
+      }
+
+      .nav-dot {
+        opacity: 0.45;
+        font-size: calc(12 * var(--u));
+        user-select: none;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid rgba(40, 49, 31, 0.16);
+        color: var(--ink);
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .mobile-menu-btn:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(8 * var(--u));
+        background-color: var(--button);
+        color: #EEF0E4;
+        border: none;
+        border-radius: 9999px;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+        box-shadow: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(40, 49, 31, 0.14);
+        white-space: nowrap;
+      }
+
+      .btn-contact {
+        height: calc(38 * var(--u));
+        padding: 0 calc(20 * var(--u));
+        font-size: calc(13.5 * var(--u));
+      }
+
+      .btn-pill .arrow-icon {
+        display: inline-block;
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-pill:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(40, 49, 31, 0.2);
+        background-color: #232f1a;
+      }
+
+      .btn-pill:active {
+        transform: translateY(0);
+      }
+
+      .btn-pill:hover .arrow-icon {
+        transform: translate(2px, -2px);
+      }
+
+      /* --- Central Headline & CTA --- */
+      .hero-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: calc(880 * var(--u));
+        margin: calc(4 * var(--u)) auto 0;
+      }
+
+      .hero-headline {
+        font-family: 'Brygada 1918', serif;
+        font-size: calc(52 * var(--u));
+        font-weight: 500;
+        line-height: 1.14;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      .headline-line {
+        display: block;
+      }
+
+      .hero-sub {
+        font-family: 'Poppins', sans-serif;
+        font-size: calc(16.5 * var(--u));
+        font-weight: 400;
+        line-height: 1.55;
+        color: rgba(40, 49, 31, 0.84);
+        margin-top: calc(14 * var(--u));
+        text-wrap: balance;
+      }
+
+      .btn-cta {
+        margin-top: calc(22 * var(--u));
+        height: calc(46 * var(--u));
+        padding: 0 calc(30 * var(--u));
+        font-size: calc(15 * var(--u));
+      }
+
+      /* --- Health Cards Row --- */
+      .cards-track {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: calc(34 * var(--u));
+        width: 100%;
+        max-width: calc(1058 * var(--u));
+        margin: calc(12 * var(--u)) auto 0;
+      }
+
+      .health-card {
+        width: calc(330 * var(--u));
+        height: calc(360 * var(--u));
+        border-radius: calc(24 * var(--u));
+        padding: calc(8 * var(--u));
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+        cursor: pointer;
+        background: rgba(169, 209, 142, 0.16);
+        backdrop-filter: blur(22px) saturate(135%);
+        -webkit-backdrop-filter: blur(22px) saturate(135%);
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+          0 calc(14 * var(--u)) calc(36 * var(--u)) rgba(40, 49, 31, 0.14);
+        transition:
+          transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.24s ease,
+          background-color 0.24s ease,
+          border-color 0.24s ease;
+      }
+
+      .health-card:hover {
+        transform: translateY(calc(-4 * var(--u)));
+        background: rgba(238, 245, 228, 0.32);
+        border-color: rgba(255, 255, 255, 0.85);
+        box-shadow:
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.72),
+          0 calc(20 * var(--u)) calc(44 * var(--u)) rgba(40, 49, 31, 0.2);
+      }
+
+      /* Inner photo viewport inside frosted glass frame */
+      .card-inner-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: calc(16 * var(--u));
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.48);
+      }
+
+      /* Photo background with soft green fallback gradient */
+      .card-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(145deg, #c9d9bb 0%, #abc19e 50%, #8ea880 100%);
+        overflow: hidden;
+      }
+
+      .card-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      }
+
+      .health-card:hover .card-photo {
+        transform: scale(1.035);
+      }
+
+      /* Exact photo crop requirements */
+      .photo-hrv {
+        object-position: 50% 8% !important;
+      }
+
+      .photo-sleep {
+        object-position: 50% 30%;
+      }
+
+      .photo-biomarkers {
+        object-position: 50% 22%;
+      }
+
+      /* Gentle atmospheric scrim for HUD legibility */
+      .card-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(26, 36, 20, 0.14) 0%,
+          rgba(26, 36, 20, 0.04) 36%,
+          rgba(26, 36, 20, 0.5) 70%,
+          rgba(26, 36, 20, 0.84) 100%
+        );
+        pointer-events: none;
+      }
+
+      /* Card Content Overlay */
+      .card-content {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(14 * var(--u));
+      }
+
+      .card-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .card-title-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(6 * var(--u));
+        padding: calc(5 * var(--u)) calc(12 * var(--u));
+        border-radius: 9999px;
+        background: rgba(28, 38, 22, 0.42);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        color: #FFFFFF;
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(13.5 * var(--u));
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .card-expand-hint {
+        width: calc(28 * var(--u));
+        height: calc(28 * var(--u));
+        border-radius: 9999px;
+        background: rgba(28, 38, 22, 0.36);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: calc(12 * var(--u));
+        opacity: 0.78;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .health-card:hover .card-expand-hint {
+        opacity: 1;
+        transform: translate(1px, -1px);
+      }
+
+      .card-hud {
+        width: 100%;
+        background: rgba(28, 38, 22, 0.56);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: calc(14 * var(--u));
+        padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(11 * var(--u));
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+          0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(0, 0, 0, 0.18);
+        color: #FFFFFF;
+      }
+
+      /* Sleep Bars UI */
+      .sleep-bars-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        height: calc(74 * var(--u));
+        padding: calc(14 * var(--u)) calc(4 * var(--u)) 0;
+        margin-bottom: calc(8 * var(--u));
+      }
+
+      .sleep-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+        gap: calc(5 * var(--u));
+        position: relative;
+        flex: 1;
+      }
+
+      .sleep-bar-track {
+        width: calc(7 * var(--u));
+        height: calc(46 * var(--u));
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 9999px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+
+      .sleep-bar-fill {
+        width: 100%;
+        border-radius: 9999px;
+        background: var(--bar-grad);
+        transform-origin: bottom;
+        box-shadow: 0 0 calc(6 * var(--u)) rgba(255, 255, 255, 0.35);
+      }
+
+      .sleep-day {
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(10.5 * var(--u));
+        font-weight: 600;
+        color: rgba(238, 240, 228, 0.88);
+        text-transform: uppercase;
+      }
+
+      .sleep-pct-label {
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(9.5 * var(--u));
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.86);
+        position: absolute;
+        top: calc(-2 * var(--u));
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .sleep-col:hover .sleep-pct-label {
+        color: #D6EEBE;
+        transform: translateY(-2px);
+      }
+
+      /* Biomarkers Glass Chip UI */
+      .biomarker-chip {
+        display: flex;
+        flex-direction: column;
+        gap: calc(8 * var(--u));
+      }
+
+      .biomarker-main-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(8 * var(--u));
+      }
+
+      .biomarker-value {
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(30 * var(--u));
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: #FFFFFF;
+      }
+
+      .biomarker-tag {
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(10 * var(--u));
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #F8E392;
+        background: rgba(248, 227, 146, 0.16);
+        border: 1px solid rgba(248, 227, 146, 0.38);
+        padding: calc(3 * var(--u)) calc(8 * var(--u));
+        border-radius: 9999px;
+        white-space: nowrap;
+      }
+
+      .biomarker-sub {
+        font-family: 'Poppins', sans-serif;
+        font-size: calc(13 * var(--u));
+        font-weight: 500;
+        color: rgba(238, 240, 228, 0.92);
+      }
+
+      .biomarker-meter {
+        width: 100%;
+        height: calc(5 * var(--u));
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 9999px;
+        position: relative;
+        margin-top: calc(2 * var(--u));
+        overflow: hidden;
+      }
+
+      .biomarker-meter-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 34%;
+        background: linear-gradient(90deg, #E6AF5E, #F8E392);
+        border-radius: 9999px;
+      }
+
+      /* HRV Chart UI */
+      .hrv-chart-container {
+        width: 100%;
+        height: calc(68 * var(--u));
+        position: relative;
+        margin-bottom: calc(6 * var(--u));
+      }
+
+      .hrv-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .hrv-tooltip {
+        position: absolute;
+        top: calc(-6 * var(--u));
+        right: 0;
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(11 * var(--u));
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #D6EEBE;
+        background: rgba(20, 28, 15, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: calc(2 * var(--u)) calc(7 * var(--u));
+        border-radius: 9999px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .hrv-tooltip.is-visible {
+        opacity: 1;
+      }
+
+      .hrv-days {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 calc(6 * var(--u));
+        font-family: 'Urbanist', sans-serif;
+        font-size: calc(10.5 * var(--u));
+        font-weight: 600;
+        color: rgba(238, 240, 228, 0.88);
+        text-transform: uppercase;
+      }
+
+      /* Range Note */
+      .card-range-note {
+        font-family: 'Poppins', sans-serif;
+        font-size: calc(11 * var(--u));
+        font-weight: 400;
+        line-height: 1.4;
+        color: rgba(238, 240, 228, 0.86);
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding-top: calc(7 * var(--u));
+        margin-top: calc(7 * var(--u));
+      }
+
+      /* --- Interactive Modal Backdrop & Content --- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 28, 15, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.24s ease;
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-card {
+        background: rgba(244, 246, 236, 0.97);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 24px 64px rgba(24, 34, 18, 0.35);
+        border-radius: 24px;
+        width: 100%;
+        max-width: 500px;
+        max-height: 90svh;
+        overflow-y: auto;
+        padding: 32px;
+        position: relative;
+        transform: translateY(14px) scale(0.97);
+        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        color: var(--ink);
+      }
+
+      .modal-backdrop.is-open .modal-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        background: rgba(40, 49, 31, 0.08);
+        border: none;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+      }
+
+      .modal-close:hover {
+        background: rgba(40, 49, 31, 0.16);
+      }
+
+      .modal-kicker {
+        font-family: 'Urbanist', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(40, 49, 31, 0.62);
+        margin-bottom: 6px;
+      }
+
+      .modal-title {
+        font-family: 'Brygada 1918', serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        padding-right: 28px;
+      }
+
+      .modal-desc {
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: rgba(40, 49, 31, 0.82);
+        margin-bottom: 20px;
+      }
+
+      .modal-panel {
+        background: rgba(169, 209, 142, 0.18);
+        border: 1px solid rgba(40, 49, 31, 0.1);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+
+      .modal-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .modal-stat-box {
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(40, 49, 31, 0.08);
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .modal-stat-label {
+        font-size: 11px;
+        color: rgba(40, 49, 31, 0.65);
+        margin-bottom: 4px;
+      }
+
+      .modal-stat-val {
+        font-family: 'Urbanist', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .form-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(40, 49, 31, 0.2);
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--ink);
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .form-input:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--button);
+        box-shadow: 0 0 0 3px rgba(44, 58, 34, 0.14);
+      }
+
+      .focus-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .focus-chip {
+        padding: 7px 14px;
+        border-radius: 9999px;
+        border: 1px solid rgba(40, 49, 31, 0.22);
+        background: rgba(255, 255, 255, 0.65);
+        color: var(--ink);
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .focus-chip.is-selected {
+        background: var(--button);
+        color: #EEF0E4;
+        border-color: var(--button);
+      }
+
+      .modal-btn-primary {
+        width: 100%;
+        height: 44px;
+        font-size: 14.5px;
+      }
+
+      .modal-btn-secondary {
+        width: 100%;
+        height: 40px;
+        font-size: 13.5px;
+        background: rgba(40, 49, 31, 0.09);
+        color: var(--ink);
+        box-shadow: none;
+        margin-top: 8px;
+      }
+
+      .modal-btn-secondary:hover {
+        background: rgba(40, 49, 31, 0.16);
+        box-shadow: none;
+      }
+
+      .form-feedback {
+        font-size: 13.5px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(169, 209, 142, 0.32);
+        border: 1px solid rgba(44, 58, 34, 0.2);
+        color: var(--ink);
+        margin-bottom: 14px;
+      }
+
+      .form-error {
+        font-size: 12.5px;
+        color: #8f2d1b;
+        margin-top: 2px;
+      }
+
+      /* Guided Breath Circle inside HRV Detail */
+      .breath-widget {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(40, 49, 31, 0.1);
+        margin-bottom: 18px;
+      }
+
+      .breath-orb {
+        width: 52px;
+        height: 52px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, #c2e0ad 0%, #7ea365 100%);
+        flex-shrink: 0;
+        transition: transform 4s ease-in-out;
+        box-shadow: 0 0 16px rgba(126, 163, 101, 0.4);
+      }
+
+      .breath-orb.is-inhaling {
+        transform: scale(1.28);
+      }
+
+      /* Mobile Navigation Drawer */
+      .mobile-drawer {
+        position: fixed;
+        inset: 0;
+        background: rgba(238, 240, 228, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+
+      .mobile-drawer.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-drawer-link {
+        font-family: 'Brygada 1918', serif;
+        font-size: 28px;
+        color: var(--ink);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px 16px;
+      }
+
+      /* --- Responsive Media Queries --- */
+      /* Tablet & Portrait Reflow: scrollable horizontal row */
+      @media (max-width: 900px), (orientation: portrait) {
+        .hero-container {
+          height: auto;
+          min-height: 100svh;
+          overflow-y: auto;
+        }
+
+        .hero-layout {
+          height: auto;
+          min-height: 100svh;
+          padding: 20px 24px 40px;
+          gap: 30px;
+        }
+
+        .hero-nav {
+          max-width: 100%;
+          height: auto;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+
+        .cards-track {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          justify-content: flex-start;
+          gap: 20px;
+          padding: 8px 4px 20px;
+          margin: 0;
+          max-width: 100%;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(40, 49, 31, 0.25) transparent;
+        }
+
+        .health-card {
+          flex: 0 0 310px;
+          height: 350px;
+          scroll-snap-align: center;
+        }
+      }
+
+      /* Mobile Phone under 560px: --u is 1px and cards stack in one column */
+      @media (max-width: 560px) {
+        :root,
+        .hero-container {
+          --u: 1px !important;
+        }
+
+        .hero-layout {
+          padding: 16px 16px 36px;
+          gap: 24px;
+        }
+
+        .hero-headline {
+          font-size: 36px;
+        }
+
+        .hero-sub {
+          font-size: 14.5px;
+        }
+
+        .btn-contact {
+          height: 38px;
+          padding: 0 16px;
+          font-size: 13px;
+        }
+
+        .btn-cta {
+          height: 46px;
+          padding: 0 26px;
+          font-size: 15px;
+        }
+
+        .cards-track {
+          display: flex;
+          flex-direction: column;
+          overflow-x: visible;
+          gap: 20px;
+          padding: 0;
+          align-items: center;
+        }
+
+        .health-card {
+          flex: none;
+          width: 100%;
+          max-width: 330px;
+          height: 360px;
+          border-radius: 24px;
+        }
+
+        .modal-stat-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Reduced motion compliance */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-container" id="heroShell">
+      <div class="hero-layout">
+        <!-- 1. Top Navigation -->
+        <header class="hero-nav" id="siteNav">
+          <a href="#home" class="nav-brand" id="brandLink" aria-label="Mindora Home">
+            <!-- Sun Mark SVG (Circle with 8 short rays) -->
+            <svg class="sun-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" fill="#28311F" />
+              <line x1="12" y1="2" x2="12" y2="4.5" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="12" y1="19.5" x2="12" y2="22" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="2" y1="12" x2="4.5" y2="12" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="19.5" y1="12" x2="22" y2="12" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" stroke="#28311F" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="brand-title">Mindora</span>
+          </a>
+
+          <!-- Centre Links with dot separators -->
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+            <span class="nav-dot" aria-hidden="true">·</span>
+            <button type="button" class="nav-link" data-nav="about">About Us</button>
+            <span class="nav-dot" aria-hidden="true">·</span>
+            <button type="button" class="nav-link" data-nav="benefit">Benefit</button>
+            <span class="nav-dot" aria-hidden="true">·</span>
+            <button type="button" class="nav-link" data-nav="community">Community</button>
+          </nav>
+
+          <!-- Right Moss Pill Button + Mobile Menu Trigger -->
+          <div class="nav-actions">
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+            <button class="btn-pill btn-contact" id="contactBtn" type="button">
+              <span>Contact Us</span>
+              <span class="arrow-icon" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 2. Main Central Headline & CTA -->
+        <main class="hero-center" id="heroCenter">
+          <h1 class="hero-headline">
+            <span class="headline-line headline-line-1">Smarter Mental Health,</span>
+            <span class="headline-line headline-line-2">Powered by AI</span>
+          </h1>
+          <p class="hero-sub" id="heroSub">
+            Get instant mental health insights, personalized advice, and<br />
+            virtual care, anytime, anywhere.
+          </p>
+          <button class="btn-pill btn-cta" id="ctaBtn" type="button">
+            <span>Get Started Today</span>
+            <span class="arrow-icon" aria-hidden="true">↗</span>
+          </button>
+        </main>
+
+        <!-- 3. Three Frosted-Glass Health Cards -->
+        <section class="cards-track" id="cardsTrack" aria-label="Health Insights Cards">
+          <!-- Card 1: Sleep -->
+          <article class="health-card" id="cardSleep" data-card="sleep" role="button" tabindex="0" aria-label="View Sleep insights">
+            <div class="card-inner-frame">
+              <div class="card-media">
+                <img
+                  src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/765542c8-b963-46be-9449-d9c5536889c1.webp"
+                  alt="Woman with closed eyes resting in warm sunlit forest light"
+                  class="card-photo photo-sleep"
+                  loading="eager"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-scrim"></div>
+              <div class="card-content">
+                <div class="card-top-row">
+                  <div class="card-title-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <span>Sleep</span>
+                  </div>
+                  <span class="card-expand-hint" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="card-hud">
+                  <div class="sleep-bars-container">
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">64%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 64%;"></div>
+                      </div>
+                      <span class="sleep-day">M</span>
+                    </div>
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">74%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 74%;"></div>
+                      </div>
+                      <span class="sleep-day">T</span>
+                    </div>
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">57%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 57%;"></div>
+                      </div>
+                      <span class="sleep-day">W</span>
+                    </div>
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">78%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 78%;"></div>
+                      </div>
+                      <span class="sleep-day">T</span>
+                    </div>
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">68%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 68%;"></div>
+                      </div>
+                      <span class="sleep-day">F</span>
+                    </div>
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">56%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 56%;"></div>
+                      </div>
+                      <span class="sleep-day">S</span>
+                    </div>
+                    <div class="sleep-col">
+                      <span class="sleep-pct-label">65%</span>
+                      <div class="sleep-bar-track">
+                        <div class="sleep-bar-fill" style="height: 65%;"></div>
+                      </div>
+                      <span class="sleep-day">S</span>
+                    </div>
+                  </div>
+
+                  <p class="card-range-note">Your HRV was within the typical range (35 – 40)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Biomarkers -->
+          <article class="health-card" id="cardBiomarkers" data-card="biomarkers" role="button" tabindex="0" aria-label="View Biomarkers insights">
+            <div class="card-inner-frame">
+              <div class="card-media">
+                <img
+                  src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/ccb0662a-dc37-4d0f-9120-244a0e16cd7b.webp"
+                  alt="Man in an olive tee resting in peaceful sunlit ferns"
+                  class="card-photo photo-biomarkers"
+                  loading="eager"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-scrim"></div>
+              <div class="card-content">
+                <div class="card-top-row">
+                  <div class="card-title-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <span>Biomarkers</span>
+                  </div>
+                  <span class="card-expand-hint" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="card-hud">
+                  <div class="biomarker-chip">
+                    <div class="biomarker-main-row">
+                      <span class="biomarker-value">10.8 <small style="font-size: 0.54em; font-weight: 500; opacity: 0.85;">g/dl</small></span>
+                      <span class="biomarker-tag">BORDERLINE LOW</span>
+                    </div>
+                    <div class="biomarker-sub">Ferritin · Blood Iron</div>
+                    <div class="biomarker-meter" aria-hidden="true">
+                      <div class="biomarker-meter-bar"></div>
+                    </div>
+                  </div>
+
+                  <p class="card-range-note">Target clinical range: 12.0 – 15.5 g/dl</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: HRV -->
+          <article class="health-card" id="cardHRV" data-card="hrv" role="button" tabindex="0" aria-label="View HRV insights">
+            <div class="card-inner-frame">
+              <div class="card-media">
+                <img
+                  src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/dd81f02a-0640-48db-9d47-868c0810b4cd.webp"
+                  alt="Woman with head tilted back breathing deeply in forest sunlight"
+                  class="card-photo photo-hrv"
+                  loading="eager"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-scrim"></div>
+              <div class="card-content">
+                <div class="card-top-row">
+                  <div class="card-title-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    <span>HRV</span>
+                  </div>
+                  <span class="card-expand-hint" aria-hidden="true">↗</span>
+                </div>
+
+                <div class="card-hud">
+                  <div class="hrv-chart-container" id="hrvChartContainer">
+                    <div class="hrv-tooltip" id="hrvTooltip">Sat · 45 ms</div>
+                    <!-- Smooth Catmull-Rom cubic spline through (37, 36, 29, 35, 27, 45, 40) -->
+                    <svg class="hrv-svg" viewBox="0 0 252 64" preserveAspectRatio="none" aria-label="HRV weekly trend">
+                      <defs>
+                        <linearGradient id="hrvFillGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+                          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+                        </linearGradient>
+                      </defs>
+                      <path id="hrvAreaPath" class="hrv-area-path" fill="url(#hrvFillGrad)" />
+                      <path
+                        id="hrvLinePath"
+                        class="hrv-line-path"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <g id="hrvPointsLayer"></g>
+                    </svg>
+                  </div>
+
+                  <div class="hrv-days">
+                    <span>M</span>
+                    <span>T</span>
+                    <span>W</span>
+                    <span>T</span>
+                    <span>F</span>
+                    <span>S</span>
+                    <span>S</span>
+                  </div>
+
+                  <p class="card-range-note">Your HRV was within the typical range (35 – 40)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <button class="modal-close" id="mobileDrawerClose" aria-label="Close navigation menu">&times;</button>
+      <button type="button" class="mobile-drawer-link" data-nav="home">Home</button>
+      <button type="button" class="mobile-drawer-link" data-nav="about">About Us</button>
+      <button type="button" class="mobile-drawer-link" data-nav="benefit">Benefit</button>
+      <button type="button" class="mobile-drawer-link" data-nav="community">Community</button>
+    </div>
+
+    <!-- Dynamic Interactive Modal (Nav Info, Health Card Detail, Get Started, Contact) -->
+    <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Accurate pixel unit calculation matching CSS --u
+        function getU() {
+          const w = window.innerWidth;
+          if (w <= 560) return 1;
+          const h = window.innerHeight;
+          return Math.max(Math.min(w / 1440, h / 1032), (w / 1440) * 0.72);
+        }
+
+        // --- 1. Build Accurate Smooth SVG Path for HRV (37, 36, 29, 35, 27, 45, 40) ---
+        const hrvValues = [
+          { day: 'Mon', val: 37 },
+          { day: 'Tue', val: 36 },
+          { day: 'Wed', val: 29 },
+          { day: 'Thu', val: 35 },
+          { day: 'Fri', val: 27 },
+          { day: 'Sat', val: 45 },
+          { day: 'Sun', val: 40 }
+        ];
+
+        function buildHrvChart() {
+          const linePathEl = document.getElementById('hrvLinePath');
+          const areaPathEl = document.getElementById('hrvAreaPath');
+          const pointsLayer = document.getElementById('hrvPointsLayer');
+          const tooltip = document.getElementById('hrvTooltip');
+          if (!linePathEl || !areaPathEl || !pointsLayer) return;
+
+          const minV = 22;
+          const maxV = 49;
+          const xs = [12, 50, 88, 126, 164, 202, 240];
+          const pts = hrvValues.map((d, i) => {
+            const norm = (d.val - minV) / (maxV - minV);
+            const y = Math.round((56 - norm * 46) * 10) / 10;
+            return { x: xs[i], y, day: d.day, val: d.val };
+          });
+
+          // Smooth Catmull-Rom to cubic Bezier spline
+          let lineD = `M ${pts[0].x} ${pts[0].y}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i - 1] || pts[i];
+            const p1 = pts[i];
+            const p2 = pts[i + 1];
+            const p3 = pts[i + 2] || p2;
+
+            const cp1x = p1.x + (p2.x - p0.x) / 6;
+            const cp1y = p1.y + (p2.y - p0.y) / 6;
+            const cp2x = p2.x - (p3.x - p1.x) / 6;
+            const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+            lineD += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x} ${p2.y}`;
+          }
+
+          const areaD = `${lineD} L ${pts[pts.length - 1].x} 64 L ${pts[0].x} 64 Z`;
+          linePathEl.setAttribute('d', lineD);
+          areaPathEl.setAttribute('d', areaD);
+
+          pointsLayer.innerHTML = '';
+          pts.forEach((pt, idx) => {
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', pt.x);
+            circle.setAttribute('cy', pt.y);
+            circle.setAttribute('r', idx === 5 ? '3.4' : '2.6');
+            circle.setAttribute('fill', '#FFFFFF');
+            circle.setAttribute('stroke', 'rgba(28, 38, 22, 0.45)');
+            circle.setAttribute('stroke-width', '1');
+            circle.style.cursor = 'pointer';
+
+            // Larger invisible hit target for easy hovering
+            const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            hit.setAttribute('cx', pt.x);
+            hit.setAttribute('cy', pt.y);
+            hit.setAttribute('r', '10');
+            hit.setAttribute('fill', 'transparent');
+            hit.style.cursor = 'pointer';
+
+            const showTip = () => {
+              if (!tooltip) return;
+              tooltip.textContent = `${pt.day} · ${pt.val} ms`;
+              tooltip.classList.add('is-visible');
+              circle.setAttribute('r', '4.2');
+            };
+            const hideTip = () => {
+              if (!tooltip) return;
+              tooltip.classList.remove('is-visible');
+              circle.setAttribute('r', idx === 5 ? '3.4' : '2.6');
+            };
+
+            hit.addEventListener('mouseenter', showTip);
+            hit.addEventListener('mouseleave', hideTip);
+            pointsLayer.appendChild(circle);
+            pointsLayer.appendChild(hit);
+          });
+        }
+
+        buildHrvChart();
+
+        // --- 2. Entrance Animation (~1.6s, cleans up WAAPI override so :hover always works) ---
+        let entranceExecuted = false;
+
+        function clearPendingClass() {
+          document.documentElement.classList.remove('anim-pending');
+        }
+
+        function animateAndRelease(el, keyframes, options, onDone) {
+          if (!el || typeof el.animate !== 'function') {
+            if (onDone) onDone();
+            return;
+          }
+          const anim = el.animate(keyframes, { ...options, fill: 'both' });
+          anim.onfinish = () => {
+            if (onDone) onDone();
+            anim.cancel();
+          };
+          anim.oncancel = () => {
+            if (onDone) onDone();
+          };
+        }
+
+        function runEntranceAnimation() {
+          if (entranceExecuted) return;
+          entranceExecuted = true;
+
+          if (prefersReducedMotion) {
+            clearPendingClass();
+            return;
+          }
+
+          const u = getU();
+          const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+          const nav = document.getElementById('siteNav');
+          const line1 = document.querySelector('.headline-line-1');
+          const line2 = document.querySelector('.headline-line-2');
+          const sub = document.getElementById('heroSub');
+          const ctaBtn = document.getElementById('ctaBtn');
+          const cards = [
+            document.getElementById('cardSleep'),
+            document.getElementById('cardBiomarkers'),
+            document.getElementById('cardHRV')
+          ];
+          const sleepBars = document.querySelectorAll('.sleep-bar-fill');
+          const hrvLine = document.getElementById('hrvLinePath');
+          const hrvArea = document.getElementById('hrvAreaPath');
+
+          // Ensure elements are individually gated while removing the global class
+          const gated = [nav, line1, line2, sub, ctaBtn, ...cards, hrvArea].filter(Boolean);
+          gated.forEach((el) => (el.style.opacity = '0'));
+          sleepBars.forEach((bar) => (bar.style.transform = 'scaleY(0)'));
+          clearPendingClass();
+
+          animateAndRelease(
+            nav,
+            [
+              { opacity: 0, transform: `translateY(${-16 * u}px)` },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { duration: 580, easing: ease },
+            () => {
+              if (nav) nav.style.opacity = '';
+            }
+          );
+
+          animateAndRelease(
+            line1,
+            [
+              { opacity: 0, transform: `translateY(${24 * u}px)`, filter: 'blur(7px)' },
+              { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' }
+            ],
+            { delay: 120, duration: 720, easing: ease },
+            () => {
+              if (line1) line1.style.opacity = '';
+            }
+          );
+
+          animateAndRelease(
+            line2,
+            [
+              { opacity: 0, transform: `translateY(${24 * u}px)`, filter: 'blur(7px)' },
+              { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' }
+            ],
+            { delay: 220, duration: 720, easing: ease },
+            () => {
+              if (line2) line2.style.opacity = '';
+            }
+          );
+
+          animateAndRelease(
+            sub,
+            [
+              { opacity: 0, transform: `translateY(${18 * u}px)` },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { delay: 340, duration: 680, easing: ease },
+            () => {
+              if (sub) sub.style.opacity = '';
+            }
+          );
+
+          animateAndRelease(
+            ctaBtn,
+            [
+              { opacity: 0, transform: `translateY(${14 * u}px) scale(0.97)` },
+              { opacity: 1, transform: 'translateY(0) scale(1)' }
+            ],
+            { delay: 440, duration: 640, easing: ease },
+            () => {
+              if (ctaBtn) ctaBtn.style.opacity = '';
+            }
+          );
+
+          cards.forEach((card, index) => {
+            animateAndRelease(
+              card,
+              [
+                { opacity: 0, transform: `translateY(${34 * u}px)` },
+                { opacity: 1, transform: 'translateY(0)' }
+              ],
+              { delay: 560 + index * 120, duration: 740, easing: ease },
+              () => {
+                if (card) card.style.opacity = '';
+              }
+            );
+          });
+
+          sleepBars.forEach((bar, index) => {
+            animateAndRelease(
+              bar,
+              [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+              { delay: 860 + index * 38, duration: 580, easing: ease },
+              () => {
+                bar.style.transform = '';
+              }
+            );
+          });
+
+          if (hrvLine) {
+            const len = hrvLine.getTotalLength ? hrvLine.getTotalLength() : 280;
+            hrvLine.style.strokeDasharray = `${len}`;
+            hrvLine.style.strokeDashoffset = `${len}`;
+            animateAndRelease(
+              hrvLine,
+              [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+              { delay: 940, duration: 660, easing: ease },
+              () => {
+                hrvLine.style.strokeDasharray = '';
+                hrvLine.style.strokeDashoffset = '';
+              }
+            );
+          }
+
+          animateAndRelease(
+            hrvArea,
+            [{ opacity: 0 }, { opacity: 1 }],
+            { delay: 1020, duration: 580, easing: 'ease-out' },
+            () => {
+              if (hrvArea) hrvArea.style.opacity = '';
+            }
+          );
+        }
+
+        // Run once fonts are ready, with 800ms failsafe
+        if (document.fonts && document.fonts.ready) {
+          Promise.race([
+            document.fonts.ready,
+            new Promise((resolve) => setTimeout(resolve, 800))
+          ])
+            .then(runEntranceAnimation)
+            .catch(() => {
+              clearPendingClass();
+              runEntranceAnimation();
+            });
+        } else {
+          setTimeout(runEntranceAnimation, 150);
+        }
+
+        // Hard failsafe at 2.2s so no element can ever remain hidden
+        setTimeout(() => {
+          clearPendingClass();
+          document
+            .querySelectorAll('#siteNav, .headline-line-1, .headline-line-2, #heroSub, #ctaBtn, .health-card, .hrv-area-path')
+            .forEach((el) => {
+              if (el.style.opacity === '0') el.style.opacity = '';
+            });
+        }, 2200);
+
+        // --- 3. Interactive Modals, Nav, Cards, Forms & Guided Breath ---
+        const modal = document.getElementById('appModal');
+        const modalBody = document.getElementById('modalBody');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const contactBtn = document.getElementById('contactBtn');
+        const ctaBtn = document.getElementById('ctaBtn');
+        const brandLink = document.getElementById('brandLink');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+        let breathTimer = null;
+        let lastFocused = null;
+
+        function stopBreathTimer() {
+          if (breathTimer) {
+            clearInterval(breathTimer);
+            breathTimer = null;
+          }
+        }
+
+        function openModal(htmlContent) {
+          stopBreathTimer();
+          lastFocused = document.activeElement;
+          modalBody.innerHTML = htmlContent;
+          modal.classList.add('is-open');
+          setTimeout(() => modalCloseBtn.focus(), 40);
+        }
+
+        function closeModal() {
+          stopBreathTimer();
+          modal.classList.remove('is-open');
+          if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus();
+          }
+        }
+
+        function openMobileDrawer() {
+          mobileDrawer.classList.add('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMobileDrawer() {
+          mobileDrawer.classList.remove('is-open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        // Modal templates
+        function showGetStartedModal() {
+          openModal(`
+            <div class="modal-kicker">Mindora Onboarding</div>
+            <h2 id="modalTitle" class="modal-title">Start your calm daily rhythm</h2>
+            <p class="modal-desc">Choose what you want Mindora AI to prioritize first, and receive your personalized baseline assessment.</p>
+            <form id="getStartedForm" novalidate>
+              <div class="form-group">
+                <span class="form-label">Primary wellness focus</span>
+                <div class="focus-chips" id="focusChips">
+                  <button type="button" class="focus-chip is-selected" data-focus="Sleep & Recovery">Sleep & Recovery</button>
+                  <button type="button" class="focus-chip" data-focus="Stress & HRV">Stress & HRV</button>
+                  <button type="button" class="focus-chip" data-focus="Biomarkers">Biomarkers</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="startEmail">Email address</label>
+                <input class="form-input" id="startEmail" type="email" placeholder="you@example.com" required />
+                <div class="form-error" id="startEmailErr"></div>
+              </div>
+              <button type="submit" class="btn-pill modal-btn-primary">
+                <span>Create Personal Plan</span>
+                <span class="arrow-icon" aria-hidden="true">↗</span>
+              </button>
+            </form>
+          `);
+
+          const chips = modalBody.querySelectorAll('.focus-chip');
+          let selectedFocus = 'Sleep & Recovery';
+          chips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+              chips.forEach((c) => c.classList.remove('is-selected'));
+              chip.classList.add('is-selected');
+              selectedFocus = chip.getAttribute('data-focus');
+            });
+          });
+
+          const form = document.getElementById('getStartedForm');
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('startEmail');
+            const errEl = document.getElementById('startEmailErr');
+            const email = emailInput.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              errEl.textContent = 'Please enter a valid email address.';
+              emailInput.focus();
+              return;
+            }
+            modalBody.innerHTML = `
+              <div class="modal-kicker">Plan Ready</div>
+              <h2 id="modalTitle" class="modal-title">Welcome to Mindora</h2>
+              <div class="form-feedback">
+                Your <strong>${selectedFocus}</strong> baseline check-in has been prepared for <strong>${email.replace(/</g, '&lt;')}</strong>.
+              </div>
+              <p class="modal-desc">Explore the Sleep, Biomarkers, and HRV cards on the main screen anytime to inspect your live recovery signals.</p>
+              <button type="button" id="doneModalBtn" class="btn-pill modal-btn-primary">Return to Mindora</button>
+            `;
+            document.getElementById('doneModalBtn').addEventListener('click', closeModal);
+          });
+        }
+
+        function showContactModal() {
+          openModal(`
+            <div class="modal-kicker">Care Navigation</div>
+            <h2 id="modalTitle" class="modal-title">Connect with Mindora</h2>
+            <p class="modal-desc">Our clinical AI specialists and licensed care navigators are here to answer questions about virtual care and biomarker integration.</p>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contactName">Your name</label>
+                <input class="form-input" id="contactName" type="text" placeholder="Alex Rivera" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactEmail">Email address</label>
+                <input class="form-input" id="contactEmail" type="email" placeholder="alex@example.com" required />
+                <div class="form-error" id="contactErr"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactMsg">How can we support you?</label>
+                <textarea class="form-textarea" id="contactMsg" rows="3" placeholder="Tell us about your wellness goals or care questions..."></textarea>
+              </div>
+              <button type="submit" class="btn-pill modal-btn-primary">
+                <span>Send Message</span>
+                <span class="arrow-icon" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" id="cancelContactBtn" class="btn-pill modal-btn-secondary">Cancel</button>
+            </form>
+          `);
+
+          document.getElementById('cancelContactBtn').addEventListener('click', closeModal);
+          document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const err = document.getElementById('contactErr');
+            if (!name) {
+              err.textContent = 'Please enter your name.';
+              return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              err.textContent = 'Please enter a valid email address.';
+              return;
+            }
+            modalBody.innerHTML = `
+              <div class="modal-kicker">Message Sent</div>
+              <h2 id="modalTitle" class="modal-title">We’ll be in touch shortly</h2>
+              <div class="form-feedback">
+                Thank you, <strong>${name.replace(/</g, '&lt;')}</strong>. A Mindora care navigator will reply to <strong>${email.replace(/</g, '&lt;')}</strong> within 2 hours.
+              </div>
+              <button type="button" id="doneContactBtn" class="btn-pill modal-btn-primary">Done</button>
+            `;
+            document.getElementById('doneContactBtn').addEventListener('click', closeModal);
+          });
+        }
+
+        function showCardModal(cardKey) {
+          if (cardKey === 'sleep') {
+            openModal(`
+              <div class="modal-kicker">Weekly Sleep Architecture</div>
+              <h2 id="modalTitle" class="modal-title">Sleep & Overnight Recovery</h2>
+              <p class="modal-desc">Consistent restorative sleep stabilized your morning nervous-system readiness across the past 7 nights.</p>
+              <div class="modal-panel">
+                <div class="modal-stat-grid">
+                  <div class="modal-stat-box">
+                    <div class="modal-stat-label">7-Day Average</div>
+                    <div class="modal-stat-val">66%</div>
+                  </div>
+                  <div class="modal-stat-box">
+                    <div class="modal-stat-label">Peak Night (Thu)</div>
+                    <div class="modal-stat-val">78%</div>
+                  </div>
+                  <div class="modal-stat-box">
+                    <div class="modal-stat-label">Overnight HRV</div>
+                    <div class="modal-stat-val">35 – 40</div>
+                  </div>
+                </div>
+              </div>
+              <p class="modal-desc" style="margin-bottom: 16px;"><strong>Mindora Insight:</strong> Evening wind-down 35 minutes earlier lifted Thursday recovery to 78%. Aim for a dim-light cue at 10:15 PM tonight.</p>
+              <button type="button" id="sleepActionBtn" class="btn-pill modal-btn-primary">Personalize Sleep Plan <span class="arrow-icon">↗</span></button>
+            `);
+            document.getElementById('sleepActionBtn').addEventListener('click', showGetStartedModal);
+          } else if (cardKey === 'biomarkers') {
+            openModal(`
+              <div class="modal-kicker">Blood & Cellular Signals</div>
+              <h2 id="modalTitle" class="modal-title">Ferritin · Blood Iron</h2>
+              <p class="modal-desc">Ferritin stores directly support oxygen transport, afternoon mental clarity, and stress resilience.</p>
+              <div class="modal-panel">
+                <div class="modal-stat-grid">
+                  <div class="modal-stat-box">
+                    <div class="modal-stat-label">Current Reading</div>
+                    <div class="modal-stat-val">10.8 g/dl</div>
+                  </div>
+                  <div class="modal-stat-box">
+                    <div class="modal-stat-label">Status</div>
+                    <div class="modal-stat-val" style="font-size: 14px; padding-top: 4px; color: #8c5e14;">Borderline Low</div>
+                  </div>
+                  <div class="modal-stat-box">
+                    <div class="modal-stat-label">Target Range</div>
+                    <div class="modal-stat-val" style="font-size: 16px; padding-top: 2px;">12.0 – 15.5</div>
+                  </div>
+                </div>
+              </div>
+              <p class="modal-desc" style="margin-bottom: 16px;"><strong>Mindora Insight:</strong> Pair iron-rich greens or legumes with vitamin C at lunch and schedule a follow-up lab panel in 6 weeks.</p>
+              <button type="button" id="bioActionBtn" class="btn-pill modal-btn-primary">Talk to Care Navigator <span class="arrow-icon">↗</span></button>
+            `);
+            document.getElementById('bioActionBtn').addEventListener('click', showContactModal);
+          } else if (cardKey === 'hrv') {
+            openModal(`
+              <div class="modal-kicker">Autonomic Balance</div>
+              <h2 id="modalTitle" class="modal-title">Heart Rate Variability (HRV)</h2>
+              <p class="modal-desc">Your HRV rebounded to 45 ms on Saturday after Friday's dip (27 ms), keeping your weekly baseline steady inside 35 – 40 ms.</p>
+              <div class="breath-widget">
+                <div class="breath-orb" id="breathOrb"></div>
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;" id="breathStatus">Guided Breath · 4s in, 4s out</div>
+                  <div style="font-size: 12.5px; opacity: 0.78;">Follow the orb to gently raise vagal tone right now.</div>
+                </div>
+              </div>
+              <button type="button" id="hrvActionBtn" class="btn-pill modal-btn-primary">Start Daily Breathwork <span class="arrow-icon">↗</span></button>
+            `);
+            const orb = document.getElementById('breathOrb');
+            const status = document.getElementById('breathStatus');
+            let inhaling = true;
+            const cycle = () => {
+              if (!orb || !status) return;
+              if (inhaling) {
+                orb.classList.add('is-inhaling');
+                status.textContent = 'Inhale slowly · 4 seconds';
+              } else {
+                orb.classList.remove('is-inhaling');
+                status.textContent = 'Exhale gently · 4 seconds';
+              }
+              inhaling = !inhaling;
+            };
+            setTimeout(cycle, 60);
+            breathTimer = setInterval(cycle, 4000);
+            document.getElementById('hrvActionBtn').addEventListener('click', showGetStartedModal);
+          }
+        }
+
+        function handleNavSelection(section) {
+          document.querySelectorAll('.nav-link').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.getAttribute('data-nav') === section);
+          });
+          closeMobileDrawer();
+
+          if (section === 'home') {
+            closeModal();
+            return;
+          }
+
+          if (section === 'about') {
+            openModal(`
+              <div class="modal-kicker">About Mindora</div>
+              <h2 id="modalTitle" class="modal-title">Calm, science-grounded mental care</h2>
+              <p class="modal-desc">Mindora brings together continuous recovery signals—sleep depth, heart rate variability, and key blood biomarkers—with compassionate AI guidance and licensed virtual clinicians.</p>
+              <div class="modal-panel">
+                <p style="font-size: 13.5px; line-height: 1.6;">Designed to feel like a quiet walk among sunlit pines rather than a noisy clinical dashboard.</p>
+              </div>
+              <button type="button" id="aboutStartBtn" class="btn-pill modal-btn-primary">Get Started Today <span class="arrow-icon">↗</span></button>
+            `);
+            document.getElementById('aboutStartBtn').addEventListener('click', showGetStartedModal);
+          } else if (section === 'benefit') {
+            openModal(`
+              <div class="modal-kicker">Key Benefits</div>
+              <h2 id="modalTitle" class="modal-title">Whole-body context for your mind</h2>
+              <div class="modal-panel" style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.5;">
+                <div><strong>01. Early Stress Detection</strong> — Spot HRV dips before burnout sets in.</div>
+                <div><strong>02. Biomarker Clarity</strong> — Connect fatigue or mood shifts to ferritin, vitamin D, and sleep.</div>
+                <div><strong>03. 24/7 Virtual Care</strong> — Instant AI reflections backed by real care navigators.</div>
+              </div>
+              <button type="button" id="benefitStartBtn" class="btn-pill modal-btn-primary">Explore Your Plan <span class="arrow-icon">↗</span></button>
+            `);
+            document.getElementById('benefitStartBtn').addEventListener('click', showGetStartedModal);
+          } else if (section === 'community') {
+            openModal(`
+              <div class="modal-kicker">Community</div>
+              <h2 id="modalTitle" class="modal-title">Guided circles & quiet accountability</h2>
+              <p class="modal-desc">Join clinician-moderated morning breathwork rooms, sleep hygiene cohorts, and restorative reflection groups.</p>
+              <div class="modal-panel">
+                <div style="font-size: 13.5px; line-height: 1.6;">
+                  <strong>Next Live Session:</strong> Forest Quiet Breath & Recovery Check-in · Daily at 8:00 AM
+                </div>
+              </div>
+              <button type="button" id="commJoinBtn" class="btn-pill modal-btn-primary">Reserve a Spot <span class="arrow-icon">↗</span></button>
+            `);
+            document.getElementById('commJoinBtn').addEventListener('click', showGetStartedModal);
+          }
+        }
+
+        // Bind Navigation
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.addEventListener('click', () => handleNavSelection(btn.getAttribute('data-nav')));
+        });
+
+        if (brandLink) {
+          brandLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleNavSelection('home');
+          });
+        }
+
+        // Bind CTA & Contact Buttons
+        if (ctaBtn) ctaBtn.addEventListener('click', showGetStartedModal);
+        if (contactBtn) contactBtn.addEventListener('click', showContactModal);
+
+        // Bind Health Cards (click + keyboard Enter/Space)
+        document.querySelectorAll('.health-card[data-card]').forEach((card) => {
+          const cardKey = card.getAttribute('data-card');
+          card.addEventListener('click', () => showCardModal(cardKey));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              showCardModal(cardKey);
+            }
+          });
+        });
+
+        // Bind Mobile Menu Drawer
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileDrawer);
+        if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeMobileDrawer);
+
+        // Bind Modal Close
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (modal.classList.contains('is-open')) closeModal();
+            if (mobileDrawer.classList.contains('is-open')) closeMobileDrawer();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
